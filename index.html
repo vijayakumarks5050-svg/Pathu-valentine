@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pathu 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      max-width: 350px;
+    }
+
+    h1 {
+      color: #e91e63;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    #yes {
+      background: #e91e63;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>❤️ Pathu ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+    <p>Every moment with you feels like magic ✨</p>
+
+    <button id="yes" onclick="yesClick()">Yes!</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="
+          min-height:100vh;
+          background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          padding:20px;
+        ">
+          <div style="
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            max-width:500px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            overflow-y:auto;
+          ">
+            <h2 style="color:#e91e63; text-align:center;">
+              Yoo Pathoooo ❤️<br>You said yes atlast 🥹
+            </h2>
+
+            <p style="font-size:14px; color:#444; line-height:1.6;">
+              "hehehhehe 😹,ik this is kinda cringe but yk love is crinGeeeee and i love you so much like
+              enk ninne pati olla ellam ishtaaaaa from your to your eyes,smile like literally everything about you
+              yea i may be a lame guy sometimes but I'll never cheat I'll be a pavam pennachi bf
+              pinne ni vere chekn marode samsariknth enk ootum ishtala don't ever do that kettaaa 😏
+              pinne ni igne parayumbo njn nala sad akum sometimes ninte kattayam kannunbo enk ellam erinjitt
+              povaaan thonum but ntheyaan patlalo koodothrm cheyth vechirukyale like mayaki enne🥲
+              sarillaaa pinne kurach tym thaaa ttaa enk oru joli okke set ayttt njn vann oenn choika
+              pinne ath vere arodum ys parayanda ith satym paranja valentines day kk kodknatha
+              ipoo nthayalum ni nte valentine alleeee ys paranjulo alland ninak vayikaan patlalo
+              so my lady i always pray that we still flirt like this to eachother even in our 60s
+              vere kind of orupaadd ishtaann tta bae enk ninne kallanjitt pondaaa ttaa
+              love you soooooo much
+            </p>
+
+            <p style="text-align:center; font-weight:bold; color:#e91e63;">
+              HOPE YOU LIKE IT<br><br>
+              WITH LOVE<br>
+              YOUR GF 💝🎀🤌🏻
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 300);
+  </script>
+
+</body>
+</html>
